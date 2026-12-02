@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Notifications</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    background: #f5f7fa;
+}
+.notifications-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transition: 0.3s;
+    margin: 40px auto;
+    max-width: 700px;
+}
+.notifications-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+}
+.notifications-card h3 {
+    color: #f107a3;
+    margin-bottom: 20px;
+}
+.notifications-card h4 {
+    margin-bottom: 10px;
+}
+.notifications-card ul {
+    list-style-type: disc;
+    padding-left: 20px;
+    font-family: 'Times New Roman';
+    font-size: 16px;
+    color: #333;
+}
+.notifications-card li {
+    margin-bottom: 8px;
+}
+.badge {
+    background:#f107a3;
+    color:white;
+    padding:2px 8px;
+    border-radius:12px;
+    font-size: 14px;
+}
+</style>
+</head>
+<body>
+
+<div class="notifications-card">
+    <h3>Notifications 
+        <span class="badge">{{ orphanage_requests|length + donation_requests|length }}</span>
+    </h3>
+
+    <h4>Pending Orphanage Requests</h4>
+    {% if orphanage_requests %}
+    <ul>
+    {% for req in orphanage_requests %}
+        <li>{{ req[1] }} registered on {{ req[2] }}</li>
+    {% endfor %}
+    </ul>
+    {% else %}
+    <p>No new orphanage requests.</p>
+    {% endif %}
+
+    <h4>Pending Donations</h4>
+    {% if donation_requests %}
+    <ul>
+    {% for d in donation_requests %}
+        <li>{{ d[1] }} donated ₹{{ d[2] }} (Txn ID: {{ d[3] }}) on {{ d[4] }}</li>
+    {% endfor %}
+    </ul>
+    {% else %}
+    <p>No new donations pending approval.</p>
+    {% endif %}
+</div>
+
+</body>
+</html>

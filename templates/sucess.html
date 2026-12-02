@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Submission Successful</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        *{
+             font-family:  'Times New Roman';
+        }
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(to right, #7b2ff7, #f107a3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            width: 400px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .icon {
+            font-size: 60px;
+            color: #28a745;
+        }
+
+        h2 {
+            margin-top: 15px;
+            color: #333;
+        }
+
+        p {
+            color: #666;
+            margin-top: 10px;
+        }
+
+        .btn {
+            margin-top: 25px;
+            padding: 10px 20px;
+            background: #7b2ff7;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background: #5a1fcf;
+        }.button-group {
+    margin-top: 25px;
+    display: flex;
+    justify-content: center;
+    gap: 15px; /* buttons space */
+}
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+    <div class="icon">✔</div>
+    <h2>Profile Submitted Successfully!</h2>
+    <p>Your orphanage verification request has been sent to admin.</p>
+    <p>Please wait for approval.</p>
+
+    <a href="/orphanage_dashboard" class="btn">Go to Dashboard</a>
+      <a href="/logout" class="btn btn-logout">Logout</a>
+</div>
+
+</body>
+</html>

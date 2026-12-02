@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Notifications</title>
+    <link rel="stylesheet" href="/static/notification.css">
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h2>🔔 Admin Notifications</h2>
+        <a href="/clear_notifications" class="clear-btn">Clear All</a>
+    </div>
+
+    {% if notifications %}
+        {% for note in notifications %}
+            <div class="notification">
+                {{ note }}
+            </div>
+            {% endfor %}
+    {% else %}
+        <p>No Notifications</p>
+    {% endif %}
+</div>
+
+</body>
+</html>

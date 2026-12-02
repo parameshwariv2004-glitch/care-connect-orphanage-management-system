@@ -1,0 +1,74 @@
+<style>
+  .orphanage-card {
+      border: 1px solid #ccc;
+      padding: 15px;
+      margin-bottom: 15px;
+      border-radius: 8px;
+      background-color: #f9f9f9;
+      box-shadow: 1px 1px 5px rgba(0,0,0,0.1);
+  }
+
+  .orphanage-card h3 {
+      margin: 0 0 5px 0;
+      font-size: 18px;
+      color: #333;
+  }
+
+  .status {
+      font-weight: bold;
+      padding: 3px 8px;
+      border-radius: 4px;
+      display: inline-block;
+      color: #fff;
+      margin-bottom: 5px;
+  }
+
+  .status.approved {
+      background-color: #28a745; /* green */
+  }
+
+  .status.rejected {
+      background-color: #dc3545; /* red */
+  }
+
+  .status.pending {
+      background-color: #ffc107; /* orange */
+      color: #000;
+  }
+
+  .reject-reason {
+      color: #dc3545;
+      font-style: italic;
+      margin: 5px 0;
+  }
+
+  .document-link {
+      text-decoration: none;
+      color: #007bff;
+      font-weight: 500;
+  }
+
+  .document-link:hover {
+      text-decoration: underline;
+  }
+</style>
+
+<!-- Orphanage verification list -->
+{% for orphanage in orphanages %}
+<div class="orphanage-card">
+    <h3>{{ orphanage.name }}</h3>
+    <p class="status {% if orphanage.status == 'approved' %}approved{% elif orphanage.status == 'rejected' %}rejected{% else %}pending{% endif %}">
+        {{ orphanage.status|capitalize }}
+    </p>
+
+    {% if orphanage.status == 'rejected' %}
+        <p class="reject-reason">Reject Reason: {{ orphanage.reject_msg }}</p>
+    {% endif %}
+
+    {% if orphanage.document %}
+        <a class="document-link" href="{{ url_for('static', filename='uploads/' ~ orphanage.document) }}" target="_blank">
+            View Document
+        </a>
+    {% endif %}
+</div>
+{% endfor %}

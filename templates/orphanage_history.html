@@ -1,0 +1,59 @@
+<h2>Orphanage History</h2>
+
+<style>
+/* Table styling */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: Arial, sans-serif;
+    margin-top: 15px;
+}
+
+/* Header styling */
+th {
+    background-color: #4CAF50; /* Green header */
+    color: white;
+    padding: 10px;
+    text-align: left;
+}
+
+/* Cell styling */
+td {
+    border: 1px solid #ddd;
+    padding: 8px;
+}
+
+/* Alternate row colors */
+tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+/* Hover effect */
+tr:hover {
+    background-color: #ddd;
+}
+
+/* Table caption or heading */
+h2 {
+    font-family: 'Arial', sans-serif;
+    color: #333;
+}
+</style>
+
+<table>
+<tr>
+    <th>Orphanage Name</th>
+    <th>Email</th>
+    <th>Status</th>
+    <th>Created At</th>
+    <th>Reject Reason</th>
+</tr>
+{% for row in history %}
+<tr>
+    <td>{{ row[0] }}</td> <!-- Orphanage Name -->
+<td>{{ row[1] }}</td> <!-- Requested By -->
+<td>{{ row[2] }}</td> <!-- Status -->
+<td>{{ row[3] }}</td> <!-- Date -->
+<td>{{ row[4] or 'N/A' }}</td> <!-- Approved/Reject Reason -->
+{% endfor %}
+</table>

@@ -1,0 +1,177 @@
+/* reset + base */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body{
+    /* dramatic dark teal gradient */
+    background: linear-gradient(135deg, #0d3b3e 0%, #1e5a5d 50%, #579a95 100%);
+    min-height: 100vh;
+    color: #fff;
+    overflow-x: hidden;    /* prevent horizontal scroll */
+}
+
+/* Navbar */
+.navbar{
+    background: rgba(255,255,255,0.95);
+    padding:18px 0;
+    text-align:center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    position: sticky;
+    top:0;
+    z-index: 100;
+}
+
+.logo{
+    font-size: 24px;
+    font-weight: 700;
+    color: #074041;
+    margin-bottom: 6px;
+    letter-spacing: 1px;
+}
+
+.nav-links a{
+    text-decoration: none;
+    margin: 0 18px;
+    color: #074041;
+    font-size: 15px;
+    font-weight: 600;
+    transition: color 0.25s;
+}
+
+.nav-links a:hover{
+    color: #3ec7c1; /* light teal accent */
+}
+
+/* Donate section wrapper */
+.donate-wrapper{
+    display: flex;
+    justify-content: center;   /* center horizontally */
+    align-items: center;       /* center vertically */
+    min-height: calc(100vh - 80px); /* leave space for navbar */
+    padding: 30px 20px;        /* safe space on small screens */
+}
+
+/* Donate box with unique curves and layered shadows */
+.donate-box{
+    background: #ffffff;
+    color: #1a1a1a;
+    width: 100%;
+    max-width: 450px;
+    padding: 36px 32px;
+    border-radius: 28px 8px 28px 8px; /* asymmetric rounded corners */
+    box-shadow:
+        0 12px 24px rgba(0,0,0,0.18),
+        0 4px 8px rgba(0,0,0,0.10);
+    position: relative;
+    overflow: hidden;     /* prevents inner scrollbars */
+}
+
+/* subtle decorative overlay gradient */
+.donate-box::before{
+    content: "";
+    position: absolute;
+    top: -60%;
+    left: -60%;
+    width: 220%;
+    height: 220%;
+    background: radial-gradient(circle at center, rgba(62,199,193,0.20), transparent 70%);
+    pointer-events: none;
+    transform: rotate(25deg);
+}
+
+/* Title */
+.donate-box h2{
+    text-align: center;
+    margin-bottom: 24px;
+    color: #074041;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+/* Form */
+.input-group{
+    margin-bottom: 18px;
+}
+
+.input-group label{
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #0d3b3e;
+}
+
+/* Stylish inputs */
+.input-group input,
+.input-group select,
+.input-group textarea{
+    width: 100%;
+    padding: 12px 14px;
+    border: 2px solid #dcdcdc;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+/* focus effect */
+.input-group input:focus,
+.input-group select:focus,
+.input-group textarea:focus{
+    border-color: #3ec7c1;
+    box-shadow: 0 0 8px rgba(62,199,193,0.35);
+    outline: none;
+}
+
+/* Button with bold style */
+button{
+    width: 100%;
+    padding: 14px;
+    background: #074041;
+    border: none;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+    margin-top: 8px;
+}
+
+/* hover and active */
+button:hover{
+    background: #176d6a;
+    transform: translateY(-2px);
+}
+
+button:active{
+    background: #0c3839;
+    transform: translateY(0);
+}
+
+/* small screen tweaks */
+@media screen and (max-width: 480px){
+    .donate-box{
+        padding: 28px 20px;
+        border-radius: 24px;
+    }
+    .navbar{
+        padding: 14px 0;
+    }
+    .nav-links a{
+        margin: 0 10px;
+        font-size: 13px;
+    }
+    .logo{
+        font-size: 20px;
+    }
+    /* keep form fully visible without internal scroll */
+    .donate-wrapper{
+        min-height: calc(100vh - 60px);
+    }
+}

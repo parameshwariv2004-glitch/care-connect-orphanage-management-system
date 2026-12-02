@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Donate</title>
+    <style>
+        *{
+         font-family:  'Times New Roman';
+         
+        }
+        body{
+            font-family: Arial, sans-serif;
+            background:#f4f6f9;
+            padding:40px;
+        }
+
+        .card{
+            width:450px;
+            margin:auto;
+            background:white;
+            padding:25px;
+            border-radius:10px;
+            box-shadow:0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        h2{
+            text-align:center;
+            margin-bottom:15px;
+        }
+
+        .info{
+            margin:6px 0;
+            font-size:14px;
+        }
+
+        input{
+            width:100%;
+            padding:10px;
+            margin-top:12px;
+            border:1px solid #ccc;
+            border-radius:6px;
+        }
+
+        button{
+            width:100%;
+            padding:10px;
+            margin-top:18px;
+            border:none;
+            background:#2563eb;
+            color:white;
+            border-radius:6px;
+            cursor:pointer;
+            font-weight:bold;
+        }
+
+        button:hover{
+            background:#1e40af;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+
+    <h2>Donate for {{ need[1] }}</h2>
+
+    <div class="info"><b>Category:</b> {{ need[2] }}</div>
+    <div class="info"><b>Location:</b> {{ need[8] }}</div>
+    <div class="info"><b>Required Quantity:</b> {{ need[3] }}</div>
+
+    <form method="POST">
+
+        <input type="text" name="donor_name" placeholder="Your Name" required>
+        <input type="text" name="address" placeholder="Your Address" required>
+        <input type="tel" name="phone" placeholder="Phone Number"
+               pattern="[0-9]{10}" maxlength="10" required>
+
+        <label>Quantity:</label>
+        <input type="number" name="quantity" value="1" min="1" required>
+
+        <button type="submit">Proceed to Payment</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

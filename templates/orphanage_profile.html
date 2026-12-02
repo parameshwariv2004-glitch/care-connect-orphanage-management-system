@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Care Connect - Orphanage Verification</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/orphanage_profile.css">
+</head>
+
+<body>
+
+<div class="form-container">
+
+    <div class="form-header">
+        <h1>Care Connect</h1>
+        <p>Orphanage Verification Form - Thoothukudi District</p>
+    </div>
+
+    <!-- ✅ IMPORTANT FORM FIX -->
+    <form method="POST" action="{{ url_for('orphanage_profile') }}" enctype="multipart/form-data">
+
+        <!-- ORGANIZATION DETAILS -->
+        <h3 class="section-title">Organization Details</h3>
+
+        <div class="grid-2">
+
+            <div class="form-group">
+                <label>Select Orphanage Name</label>
+                <select name="orphanage_name" id="orphanageSelect" onchange="toggleOther(this.value)" required>
+                    <option value="">-- Select Orphanage --</option>
+                    <option>St. Joseph’s Boys Orphanage</option>
+                    <option>St. Joseph’s Girls Orphanage</option>
+                    <option>Vineyard Children Home</option>
+                    <option>Assylum Of Helping Hearts</option>
+                    <option>Annai Karunai Illam</option>
+                    <option>Canaan Children Home</option>
+                    <option>Prayer Mount Orphan Children Home</option>
+                    <option>St. Ignatius Home for Boys</option>
+                    <option>St. Aloysius Orphanage</option>
+                    <option>Mercy Girls Home for Children</option>
+                    <option value="other">Other (Not Listed)</option>
+                </select>
+            </div>
+
+            <div class="form-group" id="otherDiv" style="display:none;">
+                <label>Enter Orphanage Name</label>
+                <input type="text" name="other_orphanage_name" placeholder="Enter Orphanage Name">
+            </div>
+
+            <div class="form-group">
+                <label>Registration Number</label>
+                <input type="text" name="registration_number" required>
+            </div>
+
+            <div class="form-group">
+                <label>Year of Establishment</label>
+                <input type="number" name="year" required>
+            </div>
+
+            <div class="form-group">
+                <label>Number of Children</label>
+                <input type="number" name="children_count" required>
+            </div>
+
+        </div>
+
+        <!-- CONTACT DETAILS -->
+        <h3 class="section-title">Contact Details</h3>
+
+        <div class="grid-2">
+            <div class="form-group">
+                <label>Contact Person Name</label>
+                <input type="text" name="contact_person" required>
+            </div>
+
+            <div class="form-group">
+                <label>Phone Number</label>
+                <input type="tel" name="phone" required>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Full Address</label>
+            <textarea name="address" rows="3" required></textarea>
+        </div>
+        
+        <div class="form-group">
+        <label for="email">Orphanage Email</label>
+<input type="email" name="email" id="email" required>
+</div>
+
+        <!-- DOCUMENT UPLOAD -->
+        <h3 class="section-title">Document Upload</h3>
+       
+        <div class="grid-2">
+            <div class="form-group">
+                <label>Upload Registration Certificate</label>
+                <input type="file" name="certificate" accept=".pdf,.jpg,.png" required>
+            </div>
+
+            <div class="form-group">
+                <label>Upload Building Photo</label>
+                <input type="file" name="building_photo" accept=".jpg,.png" required>
+            </div>
+        </div>
+
+        <div class="checkbox">
+            <input type="checkbox" required>
+            <label>I confirm that the above details are true and valid.</label>
+        </div>
+
+        <button type="submit">Submit for Verification</button>
+
+    </form>
+</div>
+
+<script>
+function toggleOther(value) {
+    var otherDiv = document.getElementById("otherDiv");
+    if (value === "other") {
+        otherDiv.style.display = "block";
+    } else {
+        otherDiv.style.display = "none";
+    }
+}
+</script>
+
+</body>
+</html> 

@@ -1,0 +1,89 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    background:#5f7480;
+}
+
+/* Navbar */
+.navbar{
+    background:#ffffff;
+    padding:15px 0;
+    text-align:center;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+.logo{
+    font-size:22px;
+    font-weight:bold;
+    color:#2e8b57;
+    margin-bottom:8px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    margin:0 15px;
+    color:#444;
+    font-size:14px;
+}
+
+.nav-links a:hover{
+    color:#2e8b57;
+}
+
+/* Title */
+.title{
+    text-align:center;
+    margin:30px 0;
+    color:white;
+}
+
+/* Cards Layout */
+.cards-container{
+    width:85%;
+    margin:auto;
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap:30px; /* space between boxes */
+    padding-bottom:50px;
+}
+
+/* Card */
+.card{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+    text-align:center;
+}
+
+.card h3{
+    color:#2e8b57;
+    margin-bottom:10px;
+}
+
+.card p{
+    font-size:14px;
+    margin-bottom:10px;
+}
+
+.qty{
+    font-weight:bold;
+}
+
+.card button{
+    padding:8px 15px;
+    background:#2e8b57;
+    border:none;
+    color:white;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.card button:hover{
+    background:#246b45;
+}

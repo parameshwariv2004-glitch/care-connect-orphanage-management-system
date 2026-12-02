@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin - Orphanage Verification</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        *{
+             font-family: 'Times New Roman';
+        }
+        body {
+            background: #f4f6f9;
+            margin: 0;
+        }
+
+        .container {
+            width: 95%;
+            margin: 40px auto;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        th {
+            background: linear-gradient(to right, #7b2ff7, #f107a3);
+            color: white;
+            padding: 14px;
+        }
+
+        td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+        }
+
+        tr:hover {
+            background: #f9f9f9;
+        }
+
+        .btn {
+            padding: 6px 14px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 13px;
+            margin: 2px;
+            display: inline-block;
+            color: white;
+        }
+
+        .approve { background: #28a745; }
+        .reject { background: #dc3545; }
+        .view { background: #007bff; }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: #777;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Pending Orphanage Verification Requests</h2>
+
+    {% if requests %}
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Orphanage Name</th>
+            <th>Phone</th>
+            <th>Address</th>
+            <th>Files</th>
+            <th>Actions</th>
+        </tr>
+
+        {% for row in requests %}
+        <tr>
+            <td>{{ row[0] }}</td>  
+            <td>{{ row[2] }}</td>  
+            <td>{{ row[8] }}</td>  
+            <td>{{ row[6] }}</td>  
+
+            <td>
+                <!-- 📄 Document -->
+                {% if row[9] %}
+    <a href="{{ url_for('static', filename='uploads/' + row[9]) }}" 
+       target="_blank" class="btn view">
+        📄 Certificate
+    </a>
+{% else %}
+    No Certificate
+{% endif %}
+
+                <br><br>
+
+                <!-- 🏠 Building Photo -->
+                {% if row[10] %}
+                    <a href="{{ url_for('static', filename='uploads/' + row[10]) }}" 
+                       target="_blank" class="btn view">
+                        🏠 Building
+                    </a>
+                {% else %}
+                    No photo
+                {% endif %}
+            </td>
+
+            <td>
+                <a href="/approve_orphanage/{{ row[0] }}" class="btn approve">
+                    Approve
+                </a>
+
+                <form action="/reject_orphanage/{{ row[0] }}" method="post" style="display:inline;">
+                    <input type="text" name="reject_msg" placeholder="Reason" required>
+                    <button type="submit" class="btn reject">Reject</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    {% else %}
+        <div class="empty">
+            No pending verification requests.
+        </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>

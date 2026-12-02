@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Care Connect - Login</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- External CSS -->
+    <link rel="stylesheet" href="/static/login.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- LEFT LOGIN SECTION -->
+    <div class="left-section">
+        <h1>Login</h1>
+        <p>Welcome back to Care Connect</p>
+        {% with messages = get_flashed_messages() %}
+  {% if messages %}
+    {% for message in messages %}
+      <div style="color:red; margin-bottom:15px; text-align:center;">
+        {{ message }}
+      </div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+       
+
+        <form method="POST" action="/login">
+
+    <div class="input-box">
+        <input type="email" name="email" placeholder="Email" required>
+    </div>
+
+    <div class="input-box">
+        <input type="password" name="password" placeholder="Password" required>
+    </div>
+
+    <!-- 🔥 Forgot Password -->
+    <div style="text-align:right; margin-bottom:10px;">
+        <a href="/forgot">Forgot Password?</a>
+    </div>
+
+    <button type="submit" class="btn">Login</button>
+
+</form>
+
+<!-- 🔥 Register Link -->
+<div style="margin-top:15px; text-align:center;">
+    Don’t have an account? 
+    <a href="/register">Register</a>
+</div>
+    </div>
+
+    <!-- RIGHT IMAGE SECTION -->
+    <div class="right-section"></div>
+
+</div>
+
+</body>
+</html>

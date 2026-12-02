@@ -1,0 +1,147 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+     font-family:  'Times New Roman';
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#f4f6f9;
+}
+
+.container{
+    width:900px;
+    height:500px;
+    background:#fff;
+    display:flex;
+    border-radius:20px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.1);
+    overflow:hidden;
+}
+
+/* LEFT SIDE */
+.left-section{
+    width:50%;
+    padding:50px 40px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+.left-section h1{
+    font-size:32px;
+    margin-bottom:10px;
+}
+
+.left-section p{
+    font-size:14px;
+    color:#666;
+    margin-bottom:25px;
+}
+
+.input-box{
+    margin-bottom:18px;
+}
+
+.input-box input,
+.input-box select{
+    width:100%;
+    padding:12px 15px;
+    border-radius:8px;
+    border:1px solid #ddd;
+    outline:none;
+    font-size:14px;
+    background:#f9f9f9;
+}
+
+.input-box input:focus,
+.input-box select:focus{
+    border-color:#2e8b57;
+    box-shadow:0 0 5px rgba(46,139,87,0.3);
+    background:#fff;
+}
+
+.input-box select{
+    appearance:none;
+    cursor:pointer;
+}
+
+/* Forgot */
+.forgot{
+    text-align:right;
+    margin-bottom:20px;
+}
+
+.forgot a{
+    font-size:13px;
+    color:#2e8b57;
+    text-decoration:none;
+}
+
+.forgot a:hover{
+    text-decoration:underline;
+}
+
+/* Button */
+.btn{
+    width:100%;
+    padding:12px;
+    background:#a97171;
+    border:none;
+    border-radius:8px;
+    color:#fff;
+    font-size:15px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn:hover{
+    background:#8e5c5c;
+}
+
+/* Register */
+.register{
+    text-align:center;
+    margin-top:15px;
+    font-size:14px;
+}
+
+.register a{
+    color:#2e8b57;
+    text-decoration:none;
+    font-weight:500;
+}
+
+.register a:hover{
+    text-decoration:underline;
+}
+
+/* RIGHT IMAGE */
+.right-section{
+    width:50%;
+    background:url('/static/uploads/ChatGPT\ Image\ Feb\ 11\,\ 2026\,\ 02_27_11\ PM.png') no-repeat center;
+    background-size:cover;
+}
+
+/* Responsive */
+@media(max-width:900px){
+    .container{
+        width:95%;
+        height:auto;
+        flex-direction:column;
+    }
+
+    .right-section{
+        height:250px;
+        width:100%;
+    }
+
+    .left-section{
+        width:100%;
+        padding:30px;
+    }
+}

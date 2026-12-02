@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Volunteer Dashboard</title>
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+body{
+  font-family: 'Poppins', sans-serif;
+  background:#f5f7fa;
+  margin:0;
+  padding:0;
+   font-family:  'Times New Roman';
+}
+h2{
+  text-align: center;
+}
+
+.dashboard-container{
+  max-width:1400px;
+  margin:auto;
+  padding:30px;
+  position:relative;
+}
+
+/* Welcome Message */
+.welcome-message{
+  width:100%;
+  text-align:center;
+  margin:30px 0 50px 0;
+  font-size:32px;
+  font-weight:bold;
+ background: linear-gradient(to right, #2d2e2f, #1e1d1e);
+  padding:20px;
+  border-radius:12px;
+  color:white;
+  box-shadow:0 4px 15px rgba(0,0,0,0.1);
+}
+
+/* Top Right Account */
+.top-right {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+}
+
+.account-menu {
+  position: relative;
+}
+
+.user-icon {
+  font-size: 22px;
+  color: #7b2ff7;
+  cursor: pointer;
+}
+
+.dropdown {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 35px;
+  background: white;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  border-radius: 8px;
+  overflow: hidden;
+  min-width: 150px;
+}
+
+.logout-item {
+  padding: 12px 15px;
+  cursor: pointer;
+  color: #ff4d4d;
+  font-weight: 600;
+}
+
+.logout-item:hover {
+  background: #f5f5f5;
+}
+
+/* Cards Layout */
+.dashboard-main{
+  display:flex;
+  gap:30px;
+  flex-wrap: wrap;
+}
+
+.card{
+  background:white;
+  flex:1;
+  min-width:450px;
+  padding:20px;
+  border-radius:12px;
+  box-shadow:0 4px 15px rgba(0,0,0,0.1);
+  margin-bottom:20px;
+}
+
+.card h3{
+  margin-bottom:15px;
+  color:#1e293b;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+}
+
+th, td{
+  padding:12px;
+  border-bottom:1px solid #ddd;
+  text-align:center;
+}
+
+th{
+  background:#1e293b;
+  color:white;
+}
+
+.accept-btn{
+  padding:8px 12px;
+  background:#0095f6;
+  color:white;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+}
+
+.accept-btn:hover{
+  background:#0077cc;
+}
+</style>
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+  <!-- Welcome Message -->
+<h1>Volunteer Dashboard</h1>
+<h2>Welcome {{ name }}</h2>
+
+
+  <!-- Account Menu -->
+  <div class="top-right">
+    <div class="account-menu">
+      <i class="fa-solid fa-user user-icon" onclick="toggleMenu()"></i>
+      <div class="dropdown" id="dropdownMenu">
+        <div class="logout-item" onclick="logout()">
+          <i class="fa-solid fa-right-from-bracket"></i> Logout
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Section -->
+  <div class="dashboard-main">
+
+    <!-- Available Requests -->
+    <div class="card">
+      <h3>Available Requests</h3>
+      <table id="availableTable">
+        <tr>
+          <th>Need Title</th>
+          <th>Category</th>
+          <th>Quantity</th>
+          <th>Location</th>
+          <th>Action</th>
+        </tr>
+
+        <tr>
+          <td>Food for Family</td>
+          <td>Food</td>
+          <td>20</td>
+          <td>Tuticorin</td>
+          <td><button class="accept-btn" onclick="acceptTask(this)">Accept</button></td>
+        </tr>
+
+        <tr>
+          <td>Books for School</td>
+          <td>Books</td>
+          <td>5</td>
+          <td>Udangudi</td>
+          <td><button class="accept-btn" onclick="acceptTask(this)">Accept</button></td>
+        </tr>
+
+        <tr>
+          <td>Clothes for Orphanage</td>
+          <td>Clothes</td>
+          <td>10</td>
+          <td>Thiruchendur</td>
+          <td><button class="accept-btn" onclick="acceptTask(this)">Accept</button></td>
+        </tr>
+               </tr>
+                <tr>
+                    <td>Stationary for Kids</td>
+                    <td>Stationary</td>
+                    <td>30</td>
+                    <td>Udangudi</td>
+                    <td><button class="accept-btn" onclick="acceptTask(this)">Accept</button></td>
+                </tr>
+                <tr>
+                    <td>Shoes for Orphanage</td>
+                    <td>Shoes</td>
+                    <td>15</td>
+                    <td>Thiruchendur</td>
+                    <td><button class="accept-btn" onclick="acceptTask(this)">Accept</button></td>
+                </tr>
+                <tr>
+                    <td>Tutoring Help</td>
+                    <td>Tutor</td>
+                    <td>5</td>
+                    <td>Udangudi</td>
+                    <td><button class="accept-btn" onclick="acceptTask(this)">Accept</button></td>
+                </tr>
+
+      </table>
+    </div>
+
+    <!-- Accepted Tasks -->
+    <div class="card">
+      <h3>My Accepted Tasks</h3>
+      <table id="acceptedTable">
+        <tr>
+          <th>Need Title</th>
+          <th>Category</th>
+          <th>Quantity</th>
+          <th>Location</th>
+          <th>Status</th>
+        </tr>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+<script>
+
+// Set Dynamic Welcome Name
+const userName = "Muthu Manohar";
+document.getElementById("welcomeMessage").innerText =
+  `Welcome to Care Connect, ${userName}!`;
+
+// Accept Task Function
+function acceptTask(button){
+  let row = button.parentElement.parentElement;
+  let cells = row.querySelectorAll("td");
+
+  let acceptedTable = document.getElementById("acceptedTable");
+  let newRow = acceptedTable.insertRow(-1);
+
+  newRow.insertCell(0).innerText = cells[0].innerText;
+  newRow.insertCell(1).innerText = cells[1].innerText;
+  newRow.insertCell(2).innerText = cells[2].innerText;
+  newRow.insertCell(3).innerText = cells[3].innerText;
+  newRow.insertCell(4).innerText = "In Progress";
+
+  row.remove();
+}
+
+// Toggle Dropdown
+function toggleMenu() {
+  const menu = document.getElementById("dropdownMenu");
+  menu.style.display = menu.style.display === "block" ? "none" : "block";
+}
+
+// Logout
+function logout() {
+  alert("Logged out successfully!");
+  window.location.href = "/login";
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Orphanage Dashboard</title>
+
+<style>
+
+/* ===== BODY ===== */
+*{
+     font-family:  'Times New Roman';
+}
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:#f4f6f9;
+}
+
+/* ===== CONTAINER ===== */
+.container{
+    width:1200px;
+    margin:40px auto;
+}
+
+/* ===== HEADER ===== */
+.header-section{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.header-section h2{
+    font-size:32px;
+    color:#2e86de;
+    margin:0;
+
+}
+
+.header-section p{
+    color:#666;
+    margin-top:8px;
+}
+
+.actions{
+    margin-top:20px;
+    display:flex;
+    justify-content:center;
+    gap:15px;
+}
+
+.btn{
+    padding:9px 18px;
+    border:none;
+    border-radius:25px;
+    cursor:pointer;
+    font-weight:600;
+    font-size:20px;
+    color:white;
+    transition:0.3s;
+}
+
+.create-btn{
+    background:linear-gradient(45deg,#2e86de,#48c6ef);
+}
+
+.logout-btn{
+    background:#e74c3c;
+}
+
+.btn:hover{
+    transform:scale(1.05);
+}
+
+/* ===== GRID 4 + 4 ===== */
+.needs-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:25px;
+}
+
+
+.card-content{
+    padding:15px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    flex:1;
+}
+
+.card-content h3{
+    margin:0 0 8px;
+}
+
+.card-content p{
+    margin:4px 0;
+    font-size:15px;
+}
+
+
+.approved{ color:green; }
+.pending{ color:red; }
+
+.donate-btn{
+    background:#27ae60;
+}
+
+.disabled{
+    background:grey;
+    cursor:not-allowed;
+}
+
+/* ===== CREATE PAGE ===== */
+#createPage{
+    display:none;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    background:linear-gradient(135deg,#74ebd5,#acb6e5);
+}
+
+.post-box{
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    width:380px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.25);
+}
+
+.post-box h2{
+    text-align:center;
+    margin-bottom:15px;
+}
+
+.form-group{
+    margin-bottom:12px;
+}
+
+input,select,textarea{
+    width:100%;
+    padding:8px;
+    border-radius:6px;
+    border:1px solid #ccc;
+    font-size:13px;
+}
+
+.post-btn{
+    width:100%;
+    padding:8px;
+    background:#2e86de;
+    border:none;
+    color:white;
+    border-radius:6px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.back-btn{
+    cursor:pointer;
+    font-weight:bold;
+    margin-bottom:10px;
+    display:inline-block;
+    font-size:15px;
+}
+
+/* ===== IMAGE PREVIEW ===== */
+.preview-container{
+    display:none;
+    position:relative;
+    margin-top:8px;
+}
+
+.preview-container img{
+    width:100%;
+    height:140px;
+    object-fit:cover;
+    border-radius:8px;
+}
+
+.remove-btn{
+    position:absolute;
+    top:5px;
+    right:8px;
+    background:red;
+    color:white;
+    padding:2px 7px;
+    border-radius:50%;
+    cursor:pointer;
+    font-size:15px;
+}
+.needs-container{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.need-card{
+    background: #ffffff;
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    text-align: center;
+    transition: 0.3s;
+}
+
+.need-card:hover{
+    transform: translateY(-5px);
+}
+
+.need-card img{
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+
+
+.delete-btn{
+    display: inline-block;
+    margin-top: 10px;
+    padding: 6px 14px;
+    background: red;
+    color: white;
+    text-decoration: none;
+    border-radius: 20px;
+}
+.donate-btn{
+    display:inline-block;
+    margin-top:10px;
+    padding:8px 15px;
+    background:green;
+    color:white;
+    text-decoration:none;
+    border-radius:20px;
+}
+
+.pending-btn{
+    margin-top:10px;
+    padding:8px 15px;
+    background:gray;
+    color:white;
+    border:none;
+    border-radius:20px;
+}
+.back-btn {
+    background-color: #4CAF50; /* green button */
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 14px;
+}
+.back-btn:hover {
+    background-color: #45a049;
+}
+.status{
+    padding:5px 12px;
+    border-radius:20px;
+    font-size:12px;
+    font-weight:bold;
+}
+
+.pending{
+    background:#fff3cd;
+    color:#856404;
+}
+
+.approved{
+    background:#d4edda;
+    color:#155724;
+}
+
+.rejected{
+    background:#f8d7da;
+    color:#721c24;
+}
+
+</style>
+</head>
+<body>
+
+<!-- ================= NEEDS PAGE ================= -->
+<div id="needsPage">
+<div class="container">
+
+<div class="header-section">
+<h2> Orphanage Needs </h2>
+<p>Support and make a difference in children's lives</p>
+ 
+
+<div class="actions">
+<button class="btn create-btn" onclick="showCreate()">+ Create Need</button>
+<a href="/logout" class="btn logout-btn">Logout</a>
+</div>
+</div>
+
+<div class="needs-grid" id="needsGrid">
+
+
+<!-- 8 CARDS -->
+
+
+
+<!-- 2 -->
+<div class="need-card">
+<img src="/static/uploads/Bookshelf-Banner-OPTION4.webp">
+<div class="card-content">
+<div>
+<h3>Books Needed</h3>
+<p>Category: Books</p>
+<p>Quantity: 30</p>
+<p class="status pending">Status: Pending</p>
+</div>
+<button class="btn disabled" disabled>Pending</button>
+</div>
+</div>
+
+
+
+<!-- 4 -->
+<div class="need-card">
+<img src="/static/uploads/istockphoto-1350560575-612x612.jpg">
+<div class="card-content">
+<div>
+<h3>Shoes Needed</h3>
+<p>Category: Shoes</p>
+<p>Quantity: 25</p>
+<p class="status approved">Status: Approved</p>
+</div>
+<button class="btn donate-btn">Donate Now</button>
+</div>
+</div>
+
+
+
+
+<!-- 7 -->
+<div class="need-card">
+<img src="/static/uploads/stan.jpg">
+<div class="card-content">
+<div>
+<h3>Stationery</h3>
+<p>Category: Stationery</p>
+<p>60 Items</p>
+<p class="status approved">Status: Approved</p>
+</div>
+<button class="btn donate-btn">Donate Now</button>
+</div>
+</div>
+
+<!-- 8 -->
+<div class="need-card">
+<img src="/static/uploads/Top-10-Snacks-1-2.webp">
+<div class="card-content">
+<div>
+<h3>Water Bottles</h3>
+<p>Category: Essentials</p>
+<p>100</p>
+<p class="status approved">Status: Approved</p>
+</div>
+<button class="btn donate-btn">Donate Now</button>
+</div>
+</div>
+
+</div>
+<h2>My Created Needs</h2>
+<p style="color:red;">Current Role: {{ session.get('role') }}</p>
+<div class="needs-container">
+   {% if needs %}
+    {% for need in needs %}
+    <div class="need-card">
+        {% if need[4] %}
+<img src="{{ url_for('static', filename='uploads/' ~ need[5]) }}">
+{% else %}
+<img src="{{ url_for('static', filename='default.png') }}">
+{% endif %}
+
+
+        <h3>{{ need[1] }}</h3>
+        <p><b>Orphanage:</b> {{ need[8] }}</p>
+        <p><b>Location:</b> {{ need[9] }}</p>
+        <p><b>Category:</b> {{ need[2] }}</p>
+        <p><b>Quantity:</b> {{ need[3] }}</p>
+      
+        <p>
+    <b>Status:</b> 
+    <span class="status {{ need[6]|lower }}">
+        {{ need[6] }}
+    </span>
+</p>
+
+
+        {% if session.get('role') == 'orphanage' %}
+            <a href="{{ url_for('delete_need', id=need[0]) }}"
+               onclick="return confirm('Are you sure?')"
+               class="delete-btn">
+               Delete
+            </a>
+        {% endif %}
+
+    </div>
+    {% endfor %}
+{% else %}
+    <p>No needs created yet.</p>
+{% endif %}
+</div>
+</div>
+</div>
+<!-- ================= CREATE PAGE ================= -->
+<div id="createPage">
+<div class="post-box">
+
+<span class="back-btn" onclick="showNeeds()">← Back to Needs</span>
+
+</button>
+
+<h2>Create New Need</h2>
+
+<form action="/create_need" method="POST" enctype="multipart/form-data">
+
+    
+
+<div class="form-group">
+<input type="file" name="image" id="imageInput" required>
+
+</div>
+ <div class="form-group">
+            
+                <select name="orphanage_name" id="orphanageSelect" onchange="toggleOther(this.value)" required>
+                    <option value="">-- Select Orphanage --</option>
+                    <option>St. Joseph’s Boys Orphanage</option>
+                    <option>St. Joseph’s Girls Orphanage</option>
+                    <option>Vineyard Children Home</option>
+                    <option>Assylum Of Helping Hearts</option>
+                    <option>Annai Karunai Illam</option>
+                    <option>Canaan Children Home</option>
+                    <option>Prayer Mount Orphan Children Home</option>
+                    <option>St. Ignatius Home for Boys</option>
+                    <option>St. Aloysius Orphanage</option>
+                    <option>Mercy Girls Home for Children</option>
+                    <option value="other">Other (Not Listed)</option>
+                </select>
+            </div>
+<div class="form-group">
+    <input type="text" name="location" placeholder="Location" required>
+</div>
+
+<div class="form-group">
+<input type="text" name="title" placeholder="Need Title" required>
+</div>
+
+<div class="form-group">
+<select name="category" required>
+<option value="Food">Food</option>
+<option value="Clothes">Clothes</option>
+<option value="Books">Books</option>
+<option value="Shoes">Shoes</option>
+<option value="Tutor">Tutor</option>
+<option value="Stationery">Stationery</option>
+<option value="Medicine">Medicine</option>
+<option value="Essentials">Essentials</option>
+</select>
+</div>
+
+<div class="form-group">
+<input type="number" name="quantity" placeholder="Quantity Required" required>
+</div>
+
+<div class="form-group">
+<textarea name="description" rows="3" placeholder="Write description..." required></textarea>
+</div>
+
+<button type="submit" class="post-btn">Post Need</button>
+
+</form>
+
+</div>
+</div>
+
+<script>
+function showCreate(){
+document.getElementById("needsPage").style.display="none";
+document.getElementById("createPage").style.display="flex";
+}
+
+function showNeeds(){
+document.getElementById("needsPage").style.display="block";
+document.getElementById("createPage").style.display="none";
+}
+
+const imageInput=document.getElementById("imageInput");
+const previewContainer=document.getElementById("previewContainer");
+const previewImage=document.getElementById("previewImage");
+
+imageInput.addEventListener("change",function(){
+const file=this.files[0];
+if(file){
+const reader=new FileReader();
+reader.onload=function(e){
+previewImage.src=e.target.result;
+previewContainer.style.display="block";
+};
+reader.readAsDataURL(file);
+}
+});
+
+function removeImage(){
+imageInput.value="";
+previewContainer.style.display="none";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Donation Receipt</title>
+    <style>
+        *{
+             font-family:  'Times New Roman';
+             font-size: large;
+        }
+        body{
+            font-family: Arial;
+            background:#f3f4f6;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+        }
+        .receipt{
+            background:white;
+            padding:30px;
+            width:400px;
+            border-radius:12px;
+            box-shadow:0 10px 25px rgba(0,0,0,0.1);
+        }
+        h2{
+            text-align:center;
+            color:#16a34a;
+            font-size: 30px;
+        }
+        .info{
+            margin:10px 0;
+        }
+        .print-btn{
+            margin-top:15px;
+            padding:10px;
+            width:100%;
+            background:#3b82f6;
+            color:white;
+            border:none;
+            border-radius:8px;
+            cursor:pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="receipt">
+    <h2>Donation Receipt ❤️</h2>
+
+    <div class="info"><b>Receipt ID:</b> {{ data[0] }}</div>
+    <div class="info"><b>Need:</b> {{ data[1] }}</div>
+    <div class="info"><b>Quantity:</b> {{ data[2] }}</div>
+    <div class="info"><b>Date:</b> {{ data[3] }}</div>
+
+    <button class="print-btn" onclick="window.print()">Print Receipt</button>
+</div>
+
+</body>
+</html>

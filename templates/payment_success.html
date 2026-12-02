@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payment Success</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(to right, #74ebd5, #ACB6E5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .success-box {
+            background: #fff;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            width: 350px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            animation: pop 0.6s ease;
+        }
+
+        @keyframes pop {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .success-icon {
+            font-size: 60px;
+            color: green;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #555;
+            margin: 8px 0;
+        }
+
+        .amount {
+            font-size: 22px;
+            color: #2e7d32;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 25px;
+            background: #4CAF50;
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #388e3c;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="success-box">
+        <div class="success-icon">✅</div>
+
+        <h2>Payment Successful</h2>
+
+        <p>Thank you for your donation ❤️</p>
+
+        <div class="amount">₹{{ amount }}</div>
+
+        <p>Your contribution makes a difference 🙌</p>
+
+        <a href="{{ url_for('donor_dashboard') }}" class="btn">Go to Dashboard</a>
+    </div>
+
+</body>
+</html>

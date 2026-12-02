@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Complete Payment</title>
+    <style>
+        *{
+             font-family:  'Times New Roman';
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .card {
+            background: #ffffff;
+            padding: 30px;
+            width: 380px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .amount {
+            font-size: 18px;
+            font-weight: bold;
+            color: #28a745;
+            margin-bottom: 15px;
+        }
+
+        img {
+            margin: 20px 0;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0;
+        }
+
+        button {
+            background: #007bff;
+            color: white;
+            padding: 10px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 15px;
+            width: 100%;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        .note {
+            margin-top: 10px;
+            font-size: 12px;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+
+<div class="card">
+    <h2>Scan & Pay</h2>
+
+    <div class="amount">
+        Amount to Pay: ₹{{ amount }}
+    </div>
+
+    <img src="/{{ qr_file }}" width="220">
+<form action="{{ url_for('payment_done') }}" method="POST">
+
+    <input type="text" name="transaction_id"
+           placeholder="Enter Transaction ID" required>
+
+    <input type="number" name="paid_amount"
+           value="{{ amount }}" readonly>
+
+    <button type="submit">I Have Paid</button>
+
+</form>
+</div>
+
+</body>
+</html>

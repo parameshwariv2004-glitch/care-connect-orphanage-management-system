@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Donations</title>
+    <link rel="stylesheet" href="/static/mydonation.css">
+</head>
+<body>
+
+<style>
+    h2{
+        text-align: center;
+    }
+    *{
+        font-family: 'Times New Roman';
+    }
+    table{
+        width: 80%;
+        margin: auto;
+        border-collapse: collapse;
+    }
+    th, td{
+        padding: 10px;
+        border: 1px solid black;
+        text-align: center;
+    }
+</style>
+
+<div class="container">
+    <h2>💖 My Donations</h2>
+
+    <table>
+        <tr>
+            <th>Post Title</th>
+            <th>Category</th>
+            <th>Quantity Donated</th>
+            <th>Date</th>
+        </tr>
+
+        {% if donations %}
+            {% for donation in donations %}
+            <tr>
+                <!-- Title -->
+                <td>{{ donation[0] if donation[0] else donation[6] or 'Donation' }}</td>
+
+                <!-- Category -->
+                <td>{{ donation[1] if donation[1] else donation[6] or 'General' }}</td>
+
+                <!-- Quantity -->
+                <td>{{ donation[2] if donation[2] else donation[4] or 'N/A' }}</td>
+
+                <!-- Date -->
+                <td>{{ donation[3] }}</td>
+            </tr>
+            {% endfor %}
+        {% else %}
+            <tr>
+                <td colspan="4">No donations yet</td>
+            </tr>
+        {% endif %}
+    </table>
+
+</div>
+
+</body>
+</html>

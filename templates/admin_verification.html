@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin - Orphanage Verification</title>
+    <style>
+        *{
+            font-family: 'Times New Roman';
+        }
+        body { font-family: Poppins,sans-serif; padding:20px; background:#f5f7fa; }
+        h1 { text-align:center; color:#7b2ff7; }
+        .tabs { display:flex; gap:20px; margin-bottom:20px; cursor:pointer; }
+        .tab { padding:10px 20px; border-radius:8px; background:#ddd; font-weight:bold; }
+        .tab.active { background:#7b2ff7; color:white; }
+        table { width:100%; border-collapse: collapse; margin-top:10px;}
+        th, td { border:1px solid #ccc; padding:10px; text-align:left;}
+        th { background:#7b2ff7; color:white;}
+        tr:nth-child(even){ background:#f9f9f9;}
+        a { text-decoration:none; color:#007bff; }
+        a:hover { text-decoration:underline; }
+        .approved { color:green; font-weight:bold; }
+        .rejected { color:red; font-weight:bold; }yy
+        .pending { color:orange; font-weight:bold; }
+    </style>
+</head>
+<body>
+
+<h1>Admin - Orphanage Verification</h1>
+
+<div class="tabs">
+    <div class="tab active" onclick="showTab('Pending')">Pending</div>
+    <div class="tab" onclick="showTab('Approved')">Approved</div>
+    <div class="tab" onclick="showTab('Rejected')">Rejected</div>
+</div>
+
+<table id="orgTable">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Location</th>
+        <th>Document</th>
+        <th>Status</th>
+        <th>Actions</th>
+    </tr>
+    {% for org in orphanages %}
+    <tr class="row" data-status="{{ org[6] }}">
+        <td>{{ org[0] }}</td>
+        <td>{{ org[1] }}</td>
+        <td>{{ org[2] }}</td>
+        <td>{{ org[3] }}</td>
+        <td>{{ org[4] }}</td>
+        <td>
+            {% if org[5] %}
+            <a href="/static/uploads/{{ org[5] }}" target="_blank">View</a>
+            {% else %}-{% endif %}
+        </td>
+        <td class="{{ org[6]|lower }}">{{ org[6] }}</td>
+        <td>
+            {% if org[6]=='Pending' %}
+                <a href="/admin_verification/{{ org[0] }}/approve" onclick="return confirm('Approve this orphanage?')">Approve</a> |
+                <a href="/admin_verification/{{ org[0] }}/reject" onclick="return confirm('Reject this orphanage?')">Reject</a>
+            {% else %}
+                -
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+<script>
+function showTab(status) {
+    // Update tab active class
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => {
+        if(t.innerText===status) t.classList.add('active');
+    });
+
+    // Show/Hide rows based on status
+    document.querySelectorAll('#orgTable .row').forEach(row => {
+        if(row.dataset.status===status) row.style.display = '';
+        else row.style.display = 'none';
+    });
+}
+
+// Default: show Pending
+showTab('Pending');
+</script>
+
+</body>
+</html>

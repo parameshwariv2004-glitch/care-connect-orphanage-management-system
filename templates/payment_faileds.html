@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payment Failed</title>
+</head>
+<body style="text-align:center;  font-family:  'Times New Roman';; margin-top:100px;">
+
+    <h2 style="color:red;">❌ Payment Failed</h2>
+
+    <p><b>Expected Amount:</b> ₹{{ expected }}</p>
+    <p><b>Paid Amount:</b> ₹{{ paid }}</p>
+
+    <p>Please pay the correct amount and try again.</p>
+
+    <a href="{{ url_for('payment') }}">
+        <button style="padding:10px 20px;">Try Again</button>
+    </a>
+
+</body>
+</html>

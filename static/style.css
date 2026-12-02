@@ -1,0 +1,184 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f2f5f9;
+}
+
+/* NAVBAR */
+.navbar {
+    background-color: #0b3c5d;
+    padding: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.nav-center a {
+    color: white;
+    margin: 0 15px;
+    text-decoration: none;
+    font-size: 20px;
+    font-family:  'Times New Roman';
+}
+
+.nav-center a:hover {
+    text-decoration: underline;
+}
+
+/* Right buttons */
+.nav-right {
+    position: absolute;
+    right: 20px;
+}
+
+.login-btn,
+.register-btn {
+    padding: 6px 14px;
+    margin-left: 10px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.login-btn {
+    background-color: #1ecbe1;
+    color: black;
+    font-family:  'Times New Roman';
+    font-size: 20px;
+}
+
+.register-btn {
+    background-color: #17a2a2;
+    color: white;
+    font-family:  'Times New Roman';
+      font-size: 20px;
+}
+
+/* TITLE */
+.title-section {
+    text-align: center;
+    padding: 40px 20px 10px;
+    font-family:  'Times New Roman';
+}
+
+.title-section h1 {
+    color: #0b3c5d;
+    font-size: 34px;
+    font-family:  'Times New Roman';
+}
+
+.subtitle {
+    margin-top: 10px;
+    font-size: 18px;
+    color: #444;
+}
+
+/* Hero Button */
+.hero-btn {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 20px;
+    background-color: #1ecbe1;
+    color: black;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+    font-family:  'Times New Roman';
+}
+
+/* IMAGE */
+.image-section {
+    display: flex;
+    justify-content: center;
+    padding: 30px;
+}
+
+.image-section img {
+    width: 85%;
+    max-height: 600px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+/* FEATURES */
+.features {
+    width: 85%;
+    margin: 40px auto;
+    text-align: center;
+     font-family:  'Times New Roman';
+}
+
+.features h2 {
+    color: #0b3c5d;
+    margin-bottom: 25px;
+}
+
+.feature-container {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+     font-family:  'Times New Roman';
+     font-size: 20px;
+}
+
+.feature-box {
+    width: 250px;
+    background: white;
+    padding: 20px;
+    margin: 10px;
+    border-radius: 10px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+     
+}
+
+/* STATS */
+.stats {
+    display: flex;
+    justify-content: space-around;
+    background-color: #0b3c5d;
+    color: white;
+    padding: 30px 0;
+     font-family:  'Times New Roman';
+     font-size: 20px;
+}
+
+.stat-box h3 {
+    font-size: 28px;
+    margin-bottom: 5px;
+     font-family:  'Times New Roman';
+    
+    
+}
+
+/* ABOUT */
+.about {
+    width: 80%;
+    margin: 30px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+     font-family:  'Times New Roman';
+     font-size: 20px;
+}
+
+.about h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #0b3c5d;
+    
+}
+
+.about p {
+    line-height: 1.6;
+}
+
+/* FOOTER */
+footer {
+    background-color: #0b3c5d;
+    color: white;
+    text-align: center;
+    padding: 12px;
+     font-family:  'Times New Roman';
+     font-size: 25px;
+}

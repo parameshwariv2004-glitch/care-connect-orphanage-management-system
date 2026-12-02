@@ -1,0 +1,142 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #e0e7ff, #f8fafc);
+}
+
+/* Layout */
+.dashboard {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 260px;
+    background: rgba(30, 41, 59, 0.95);
+    backdrop-filter: blur(10px);
+    color: white;
+    padding: 30px 20px;
+}
+
+.logo {
+    text-align: center;
+    margin-bottom: 50px;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar ul li {
+    margin-bottom: 20px;
+}
+
+.sidebar ul li a {
+    text-decoration: none;
+    color: #cbd5e1;
+    padding: 12px 15px;
+    display: block;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.sidebar ul li a:hover {
+    background: #6366f1;
+    color: white;
+}
+
+/* Main */
+.main {
+    flex: 1;
+    padding: 40px 50px;
+}
+
+/* Header */
+.header h1 {
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: 40px;
+    color: #1e293b;
+}
+
+/* Stats Cards */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    margin-bottom: 50px;
+}
+
+.stat-card {
+    padding: 30px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.7);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.05);
+    transition: 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-8px);
+}
+
+.stat-card h3 {
+    color: #475569;
+    font-size: 16px;
+}
+
+.stat-card p {
+    font-size: 34px;
+    font-weight: 700;
+    margin-top: 12px;
+}
+
+/* Color Accents */
+.total { border-top: 5px solid #6366f1; }
+.approved { border-top: 5px solid #22c55e; }
+.pending { border-top: 5px solid #f59e0b; }
+.rejected { border-top: 5px solid #ef4444; }
+
+/* Action Section */
+.quick-actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.action-card {
+    padding: 35px;
+    border-radius: 20px;
+    text-decoration: none;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    font-size: 18px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.action-card .icon {
+    font-size: 42px;
+}
+
+.create {
+    background: linear-gradient(135deg, #6366f1, #818cf8);
+}
+
+.view {
+    background: linear-gradient(135deg, #10b981, #34d399);
+}
+
+.action-card:hover {
+    transform: scale(1.05);
+}

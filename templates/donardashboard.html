@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Donor Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+          font-family:  'Times New Roman';
+          
+        }
+
+        body {
+            background-color: #f1f4f9;
+        }
+
+        /* Top Navbar */
+        .navbar {
+            width: 100%;
+            height: 60px;
+            background: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 30px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+            
+        }
+
+        .navbar h2 {
+            color: #2c3e50;
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .profile img {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+        }
+
+        /* Layout */
+        .container {
+            display: flex;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 230px;
+            min-height: calc(100vh - 60px);
+            background: #2c3e50;
+            padding-top: 20px;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 14px 25px;
+            color: white;
+            text-decoration: none;
+            font-size: 20px;
+            transition: 0.3s;
+             font-family:  'Times New Roman';
+        }
+
+        .sidebar a:hover {
+            background: #34495e;
+        }
+
+        /* Main Content */
+        .main {
+            flex: 1;
+            padding: 30px;
+        }
+
+        .main h1 {
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+        /* Stats Cards */
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .stats-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .stats-card h3 {
+            font-size: 16px;
+            color: #777;
+            margin-bottom: 10px;
+        }
+
+        .stats-card p {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        /* Needs Grid */
+        .needs-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .need-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+
+        .need-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .need-card img {
+            width: 100%;
+            height: 170px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .need-card h3 {
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        .need-card p {
+            font-size: 14px;
+            margin: 4px 0;
+            color: #555;
+        }
+
+        .donate-btn {
+            margin-top: 10px;
+            padding: 8px 14px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .donate-btn:hover {
+            opacity: 0.85;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .needs-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .needs-container {
+                grid-template-columns: 1fr;
+            }
+        }.navbar {
+    position: relative;
+}
+
+.welcome-center {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 25px;
+    font-weight: bold;
+    color: #000000;
+    background: #e0ecff;
+    padding: 6px 15px;
+    border-radius: 20px;
+}
+
+    </style>
+</head>
+<body>
+   
+    <!-- Navbar -->
+    <div class="navbar">
+    <h2>Charity Platform</h2>
+
+    <div class="welcome-center">
+        Welcome, {{ name }} 👋
+    </div>
+
+    <div class="profile">
+        <img src="https://via.placeholder.com/35">
+        <a href="/logout" style="color:red;">Logout</a>
+    </div>
+</div>
+
+    <div class="container">
+
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <a href="/donor">Dashboard</a>
+            <a href="/view_needs">View Needs</a>
+            <a href="/my_donations">My Donations</a>
+            <a href="/profile">Profile</a>
+            <a href="/logout">Logout</a>
+        </div>
+
+        <!-- Main -->
+        <div class="main">
+
+            <h1>Donor Dashboard</h1>
+
+            <!-- Stats -->
+            <div class="stats-cards">
+                <div class="stats-card">
+                    <h3>Total Donations</h3>
+                    <p>{{ total_donations }}</p>
+                </div>
+
+                <div class="stats-card">
+                    <h3>Total Amount Donated</h3>
+                    <p>₹{{ total_amount }}</p>
+                </div>
+
+                <div class="stats-card">
+                    <h3>Active Campaigns</h3>
+                    <p>{{ needs|length }}</p>
+                </div>
+            </div>
+
+            <!-- Available Needs Section -->
+            <h2>Available Needs</h2>
+            <!-- Search & Filter -->
+<form method="GET" action="/donor" style="margin:20px 0; display:flex; gap:15px; flex-wrap:wrap;">
+
+    <input type="text" name="location" placeholder="Search by Location"
+        value="{{ request.args.get('location','') }}"
+        style="padding:8px; border-radius:6px; border:1px solid #ccc;">
+
+    <select name="category" style="padding:8px; border-radius:6px; border:1px solid #ccc;">
+        <option value="">All Categories</option>
+        <option value="Food">Food</option>
+        <option value="books">books</option>
+        <option value="Medicine">Medicine</option>
+        <option value="Clothes">Clothes</option>
+        <option value="Stationery">Stationery</option>
+        <option value="Shoes">Shoes</option>
+    </select>
+
+    <select name="sort" style="padding:8px; border-radius:6px; border:1px solid #ccc;">
+        <option value="">Sort By</option>
+        <option value="latest">Latest</option>
+        <option value="oldest">Oldest</option>
+    </select>
+
+    <button type="submit" class="donate-btn">Apply</button>
+
+</form>
+
+            <div class="needs-container">
+
+                {% for need in needs %}
+                <div class="need-card">
+                    
+
+    {% if need[5] %}
+    <img src="{{ url_for('static', filename='uploads/' ~ need[5]) }}" alt="Need Image">
+    {% else %}
+    <img src="{{ url_for('static', filename='default.png') }}" alt="No Image">
+    {% endif %}
+
+    <h3>{{ need[1] }}</h3>
+
+
+                    <p><strong>Category:</strong> {{ need[2] }}</p>
+                    <p><strong>Quantity:</strong> {{ need[3] }}</p>
+                    <p><strong>Location:</strong> {{ need[9] }}</p>
+
+                    <a href="{{ url_for('donate', need_id=need[0]) }}" class="donate-btn">donate</a>
+
+                </div>
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

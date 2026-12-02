@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Profile | CareConnect</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+     font-family:  'Times New Roman';
+}
+
+body{
+    background:#f3f4f6;
+}
+
+/* NAVBAR */
+.navbar{
+    height:65px;
+    background:#0f172a;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 30px;
+    font-size: 30px;
+}
+
+.brand{
+    color:#14b8a6;
+    font: size 30px;
+    font-weight:600;
+}
+
+.logout-btn{
+    background:#14b8a6;
+    color:white;
+    padding:8px 18px;
+    text-decoration:none;
+    border-radius:6px;
+    font-size: 18px;
+}
+
+/* LAYOUT */
+.container{
+    display:flex;
+}
+
+.sidebar{
+    width:230px;
+    min-height:calc(100vh - 65px);
+    background:#1e293b;
+    padding-top:25px;
+    font-size: 20px;
+}
+
+.sidebar a{
+    display:block;
+    padding:14px 25px;
+    color:#cbd5e1;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+.sidebar a:hover{
+    background:#0f172a;
+}
+
+.sidebar a.active{
+    background:#0f172a;
+    color:#14b8a6;
+}
+
+.main{
+    flex:1;
+    display:flex;
+    justify-content:center;
+    padding:50px;
+}
+
+/* CARD */
+.profile-card{
+    width:650px;
+    background:white;
+    border-radius:20px;
+    box-shadow:0 20px 45px rgba(0,0,0,0.08);
+    overflow:hidden;
+}
+
+.profile-header{
+    height:160px;
+    background:linear-gradient(90deg,#3b82f6,#14b8a6);
+    position:relative;
+}
+
+.edit-btn{
+    position:absolute;
+    right:20px;
+    top:20px;
+    background:white;
+    border:none;
+    padding:6px 15px;
+    border-radius:20px;
+    cursor:pointer;
+    font-weight:500;
+    font-size: 15px;
+}
+
+.edit-btn:hover{
+    background:#f1f5f9;
+}
+
+.profile-image{
+    position:absolute;
+    left:50%;
+    transform:translateX(-50%);
+    bottom:-55px;
+}
+
+.profile-image img{
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    border:5px solid white;
+}
+
+/* BODY */
+.profile-body{
+    padding:90px 50px 50px 50px;
+    text-align:center;
+}
+
+.profile-body h2{
+    font-size:22px;
+}
+
+.profile-body p{
+    color:#6b7280;
+    margin-bottom:30px;
+}
+
+.info-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:25px;
+    text-align:left;
+}
+
+.info-box{
+    background:#f9fafb;
+    padding:18px;
+    border-radius:12px;
+}
+
+.label{
+    font-size:20px;
+    color:#6b7280;
+}
+
+.value{
+    font-size:18px;
+    font-weight:600;
+    margin-top:6px;
+}
+
+/* MODAL */
+.modal{
+    display:none;
+    position:fixed;
+    left:0;
+    top:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.4);
+}
+
+.modal-content{
+    background:white;
+    width:350px;
+    padding:25px;
+    border-radius:10px;
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+}
+
+.modal-content h3{
+    margin-bottom:15px;
+}
+
+.modal-content input{
+    width:100%;
+    padding:8px;
+    margin:10px 0;
+    border:1px solid #ccc;
+    border-radius:6px;
+}
+
+.modal-content input:focus{
+    border-color:#14b8a6;
+    outline:none;
+}
+
+.save-btn{
+    background:#14b8a6;
+    color:white;
+    padding:8px;
+    border:none;
+    width:100%;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.save-btn:hover{
+    background:#0f766e;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <div class="brand">CareConnect</div>
+    <a href="/logout" class="logout-btn">Logout</a>
+</div>
+
+<div class="container">
+
+    <div class="sidebar">
+        <a href="/donor">Dashboard</a>
+        <a href="/view_needs">View Needs</a>
+        <a href="/my_donations">My Donations</a>
+        <a href="/profile" class="active">Profile</a>
+    </div>
+
+    <div class="main">
+
+        <div class="profile-card">
+
+            <div class="profile-header">
+                <button class="edit-btn" onclick="openModal()">Edit</button>
+
+                <div class="profile-image">
+                    <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png">
+                </div>
+            </div>
+
+            <div class="profile-body">
+
+                <h2>{{ user[0] }}</h2>
+                <p>{{ user[1] }}</p>
+
+                <div class="info-grid">
+
+                    <div class="info-box">
+                        <div class="label">Full Name</div>
+                        <div class="value">{{ user[0] }}</div>
+                    </div>
+
+                    <div class="info-box">
+                        <div class="label">Email</div>
+                        <div class="value">{{ user[1] }}</div>
+                    </div>
+
+                    <div class="info-box">
+                        <div class="label">Account Type</div>
+                        <div class="value">Donor</div>
+                    </div>
+
+                    <div class="info-box">
+                        <div class="label">Total Donations</div>
+                        <div class="value">{{ total_donations }}</div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- EDIT MODAL -->
+<div class="modal" id="editModal">
+    <div class="modal-content">
+        <h3>Edit Profile</h3>
+
+        <form action="/edit_profile" method="POST">
+            <input type="text" name="name" value="{{ user[0] }}" required>
+            <input type="email" name="email" value="{{ user[1] }}" required>
+            <button type="submit" class="save-btn">Save Changes</button>
+        </form>
+
+    </div>
+</div>
+
+<script>
+function openModal(){
+    document.getElementById("editModal").style.display="block";
+}
+
+window.onclick = function(event) {
+    const modal = document.getElementById("editModal");
+    if (event.target == modal) {
+        modal.style.display = "none";
+    }
+}
+</script>
+
+</body>
+</html>

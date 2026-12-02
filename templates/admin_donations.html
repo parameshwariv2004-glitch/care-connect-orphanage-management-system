@@ -1,0 +1,26 @@
+<h2>Pending Donations</h2>
+
+{% for d in donations %}
+
+<div style="border:1px solid #ccc; padding:15px; margin:10px;  font-family:  'Times New Roman';;">
+    <p>Name: {{ d[1] }}</p>
+    <p>Category: {{ d[2] }}</p>
+    <p>Amount: ₹{{ d[3] }}</p>
+    <p>Transaction ID: {{ d[4] }}</p>
+
+    {% if d[5] %}
+        <img src="{{ url_for('static', filename='uploads/' + d[5]) }}" width="150"><br><br>
+    {% else %}
+        <p>No Screenshot Uploaded</p>
+    {% endif %}
+<a href="{{ url_for('approve_donation', id=d[0]) }}">
+    <button>Approve</button>
+</a>
+
+<a href="{{ url_for('reject_donation', id=d[0]) }}">
+    <button>Reject</button>
+</a>
+        
+</div>
+
+{% endfor %}

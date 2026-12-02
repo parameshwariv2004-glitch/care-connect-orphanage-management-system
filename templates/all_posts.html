@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>All Posts</title>
+<style>
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+th { background-color: #7b2ff7; color: white; }
+tr:hover { background-color: #f1f1f1; }
+</style>
+</head>
+<body>
+<h1>  All Charity Posts</h1>
+<table>
+<tr>
+    <th>ID</th>
+    <th>Title</th>
+    <th>Category</th>
+    <th>Quantity</th>
+    <th>Status</th>
+    <th>Created By</th>
+</tr>
+{% for post in posts %}
+<tr>
+    <td>{{ post[0] }}</td>
+    <td>{{ post[1] }}</td>
+    <td>{{ post[2] }}</td>
+    <td>{{ post[3] }}</td>
+    <td>{{ post[5] }}</td>
+    <td>{{ post[6] }}</td>
+</tr>
+{% endfor %}
+</table>
+
+<br>
+<a href="/admin">← Back to Dashboard</a>
+</body>
+</html>
